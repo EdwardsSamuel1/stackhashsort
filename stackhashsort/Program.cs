@@ -3,24 +3,44 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace stackhashsort
 {
+
     internal class Program
     {
         static void Main(string[] args)
         {
-            int[] nums = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 };
-            int[] second = { 20, 654, 1, 89, 65, 47, 12, 32, 987, 1000, 43, 912 };
-            LinearSearch(nums, 30);
+            string[] text = new string[2];
+            string input;
+            int result = 0;
 
-            second = BubbleSort(second);
-            foreach (int i in second)
-                Console.Write($"{i}, ");
-            Console.WriteLine();
-            
-            Console.Write("Search for a number: ");
-            BinarySearch(second, int.Parse(Console.ReadLine()));
+            Hash.Table table = new Hash.Table(1000);
+
+            do
+            {
+                input = Console.ReadLine();
+                text = input.Split(' ');
+
+                switch (text[0])
+                {
+                    case "I":
+                    case "INSERT":
+                        table.Insert(text[1]);
+                        Console.WriteLine($"{text[1]} inserted");
+                        break;
+                    case "F":
+                    case "FIND":
+                        result = table.Search(text[1]);
+                        if (result > 0)
+                            Console.WriteLine($"{text[1]} found at {result}");
+                        else
+                            Console.WriteLine($"{text[1]} not found");
+                        break;
+                }
+            } while (text[0] != "DONE");
 
         }
 
+
+        /*
         static void BinarySearch(int[] data, int toFind)
         {
             int low = 0;
@@ -89,5 +109,6 @@ namespace stackhashsort
             if (!found)
                 Console.WriteLine($"{toFind} was not found");
         }
+        */
     }
 }
